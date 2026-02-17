@@ -1,0 +1,6 @@
+# Compiled modules
+*.akm
+
+# Test outputs
+*.ir
+*.o
