@@ -80,6 +80,14 @@ const SEEK = {
     END:        2
 };
 
+// Network constants
+const NET = {
+    AF_INET: 2,
+    SOCK_STREAM: 1,
+    SOCK_DGRAM: 2,
+    SOCK_RAW: 3
+};
+
 /**
  * The AKM global object - available to all modules
  */
@@ -90,6 +98,7 @@ const AKM = {
     LOG_LEVEL: LOG_LEVEL,
     O: O,
     SEEK: SEEK,
+    NET: NET,
 
     // =========================================================================
     // MODULE DECLARATION
@@ -608,6 +617,87 @@ const AKM = {
      */
     netifReceive(iface, packet, length) {},
 
+    /**
+     * Create a socket
+     * @param {number} domain Address family (AKM.NET.AF_INET)
+     * @param {number} type Socket type (AKM.NET.SOCK_*)
+     * @param {number} protocol Protocol number (usually 0)
+     * @returns {number} Socket descriptor or negative on error
+     */
+    socketCreate(domain, type, protocol) {},
+
+    /**
+     * Bind socket to local address/port
+     * @param {number} sockfd Socket descriptor
+     * @param {number} ip IPv4 address (host-order uint32)
+     * @param {number} port Port number
+     * @returns {number} 0 on success, negative on error
+     */
+    socketBind(sockfd, ip, port) {},
+
+    /**
+     * Mark socket as listening
+     * @param {number} sockfd Socket descriptor
+     * @param {number} backlog Backlog depth
+     * @returns {number} 0 on success, negative on error
+     */
+    socketListen(sockfd, backlog) {},
+
+    /**
+     * Accept pending TCP connection
+     * @param {number} sockfd Listening socket descriptor
+     * @returns {number} New socket descriptor or negative on error
+     */
+    socketAccept(sockfd) {},
+
+    /**
+     * Connect socket to remote address/port
+     * @param {number} sockfd Socket descriptor
+     * @param {number} ip IPv4 address (host-order uint32)
+     * @param {number} port Port number
+     * @returns {number} 0 on success, negative on error
+     */
+    socketConnect(sockfd, ip, port) {},
+
+    /**
+     * Send bytes on a socket
+     * @param {number} sockfd Socket descriptor
+     * @param {*} dataPtr Pointer to byte buffer
+     * @param {number} length Number of bytes to send
+     * @param {number} flags Send flags (currently ignored)
+     * @returns {number} Bytes sent or negative on error
+     */
+    socketSend(sockfd, dataPtr, length, flags) {},
+
+    /**
+     * Receive bytes from a socket
+     * @param {number} sockfd Socket descriptor
+     * @param {*} bufferPtr Pointer to destination buffer
+     * @param {number} length Maximum bytes to receive
+     * @param {number} flags Receive flags (currently ignored)
+     * @returns {number} Bytes received or negative on error
+     */
+    socketRecv(sockfd, bufferPtr, length, flags) {},
+
+    /**
+     * Close a socket
+     * @param {number} sockfd Socket descriptor
+     * @returns {number} 0 on success, negative on error
+     */
+    socketClose(sockfd) {},
+
+    /**
+     * Resolve hostname to IPv4 address
+     * @param {string} hostname Hostname to resolve
+     * @returns {number} IPv4 host-order uint32 on success, negative on error
+     */
+    dnsResolve(hostname) {},
+
+    /**
+     * Run cooperative network polling once
+     */
+    netPoll() {},
+
     // =========================================================================
     // USER MANAGEMENT
     // =========================================================================
@@ -662,5 +752,5 @@ const AKM = {
 
 // Export for use in modules
 if (typeof module !== 'undefined') {
-    module.exports = { AKM, CAPS, DRV_TYPE, LOG_LEVEL };
+    module.exports = { AKM, CAPS, DRV_TYPE, LOG_LEVEL, NET };
 }

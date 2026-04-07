@@ -24,6 +24,8 @@ done
   - Kernel version/ticks/sysinfo API smoke test via `sysinfo`.
 - `timer.akm.js`
   - Timer API smoke test via `timertest`.
+- `http-request.akm.js`
+  - HTTP GET demo via `http-get <url>`; prints return code, HTTP status, and body.
 
 ## Load/Run In aOS
 

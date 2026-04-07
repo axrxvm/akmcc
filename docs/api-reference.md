@@ -87,6 +87,23 @@ Runtime note:
 - `AKM.registerNetif(name, ops)` -> interface handle/index
 - `AKM.unregisterNetif(iface)`
 - `AKM.netifReceive(iface, packetPtr, length)` -> status
+- `AKM.socketCreate(domain, type, protocol)` -> socket fd / negative error
+- `AKM.socketBind(sockfd, ip, port)` -> status
+- `AKM.socketListen(sockfd, backlog)` -> status
+- `AKM.socketAccept(sockfd)` -> accepted socket fd / negative error
+- `AKM.socketConnect(sockfd, ip, port)` -> status
+- `AKM.socketSend(sockfd, dataPtr, len, flags)` -> bytes / negative error
+- `AKM.socketRecv(sockfd, bufPtr, len, flags)` -> bytes / negative error
+- `AKM.socketClose(sockfd)` -> status
+- `AKM.dnsResolve(hostname)` -> IPv4 address (`uint32`) or negative error
+- `AKM.netPoll()` -> runs one cooperative network poll pass
+
+Socket constants are available under `AKM.NET`:
+
+- `AKM.NET.AF_INET`
+- `AKM.NET.SOCK_STREAM`
+- `AKM.NET.SOCK_DGRAM`
+- `AKM.NET.SOCK_RAW`
 
 Runtime note:
 
